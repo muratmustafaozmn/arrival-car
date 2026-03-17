@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Auto-Service ARRIVAL CAR – profesjonalny serwis samochodowy we Wrocławiu Leśnica. Diagnostyka komputerowa, serwis klimatyzacji, naprawa zawieszenia. Ocena 4.9/5 na Google.">
+  <meta name="keywords" content="mechanik Wrocław, mechanik Leśnica, serwis samochodowy Wrocław, diagnostyka komputerowa Wrocław, ARRIVAL CAR, mechanik blisko mnie">
+  <meta property="og:title" content="Auto-Service ARRIVAL CAR | Mechanik Wrocław Leśnica">
+  <meta property="og:description" content="Profesjonalny serwis samochodowy we Wrocławiu. Szybka diagnostyka, uczciwe ceny. 4.9/5 na Google.">
+  <meta property="og:type" content="website">
+  <title>Auto-Service ARRIVAL CAR | Mechanik Wrocław Leśnica</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=DM+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <style>
+    /* ─── RESET & ROOT ─────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --navy:        #080D18;
+      --navy-mid:    #0C1422;
+      --navy-light:  #111D30;
+      --slate:       #182438;
+      --slate-light: #1E2F48;
+      --orange:      #FF5733;
+      --orange-dk:   #E04120;
+      --text:        #E8EDF5;
+      --text-muted:  #8A9BB5;
+      --border:      rgba(255,255,255,0.07);
+      --border-o:    rgba(255,87,51,0.35);
+      --shadow-o:    0 8px 32px rgba(255,87,51,0.35);
+      --font-d:      'Barlow Condensed', Arial Black, sans-serif;
+      --font-b:      'DM Sans', system-ui, sans-serif;
+      --r:           14px;
+    }
+    html  { scroll-behavior: smooth; }
+    body  { background: var(--navy); color: var(--text); font-family: var(--font-b); overflow-x: hidden; line-height: 1.6; }
+    ::-webkit-scrollbar        { width: 5px; }
+    ::-webkit-scrollbar-track  { background: var(--navy); }
+    ::-webkit-scrollbar-thumb  { background: var(--orange); border-radius: 3px; }
+
+    /* ─── UTILITY ──────────────────────────────── */
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 clamp(20px, 5vw, 48px); }
+    .section    { padding: 108px clamp(20px, 5vw, 48px); }
+    .sec-label  { display: block; font-size: 12px; font-weight: 600; color: var(--orange);
+                  letter-spacing: 2.5px; text-transform: uppercase; margin-bottom: 12px; }
+    .sec-title  { font-family: var(--font-d); font-size: clamp(34px,5vw,58px); font-weight: 900;
+                  color: var(--text); letter-spacing: -0.5px; line-height: 1.05; }
+    .sec-header { text-align: center; margin-bottom: 64px; }
+    .star-row   { display: flex; gap: 3px; }
+    .star-row svg { fill: var(--orange); color: var(--orange); }
+
+    /* ─── NAV ──────────────────────────────────── */
+    .nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      height: 72px; padding: 0 clamp(20px, 5vw, 48px);
+      display: flex; align-items: center; justify-content: space-between;
+      transition: background .35s ease, box-shadow .35s ease, backdrop-filter .35s ease;
+    }
+    .nav.scrolled {
+      background: rgba(8,13,24,.94);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      box-shadow: 0 1px 0 var(--border);
+    }
+    .nav-logo        { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+    .nav-logo-icon   { width: 36px; height: 36px; background: linear-gradient(135deg,var(--orange),var(--orange-dk));
+                       border-radius: 9px; display: flex; align-items: center; justify-content: center; }
+    .nav-logo-icon svg { color: #fff; }
+    .nav-logo-text   { font-family: var(--font-d); font-size: 19px; font-weight: 800; color: var(--text); letter-spacing: .4px; }
+    .nav-logo-text span { color: var(--orange); }
+    .nav-links       { display: flex; align-items: center; gap: 32px; }
+    .nav-link        { color: var(--text-muted); font-size: 14px; font-weight: 500; text-decoration: none;
+                       letter-spacing: .4px; transition: color .2s; }
+    .nav-link:hover  { color: var(--orange); }
+    .btn-call        { display: flex; align-items: center; gap: 8px;
+                       background: linear-gradient(135deg,var(--orange),var(--orange-dk));
+                       color: #fff; text-decoration: none; padding: 10px 22px; border-radius: 50px;
+                       font-size: 14px; font-weight: 600; box-shadow: 0 4px 18px rgba(255,87,51,.4);
+                       transition: transform .2s, box-shadow .2s; white-space: nowrap; }
+    .btn-call:hover  { transform: scale(1.05); box-shadow: 0 8px 28px rgba(255,87,51,.55); }
+    .hamburger       { display: none; flex-direction: column; gap: 5px; cursor: pointer;
+                       background: none; border: none; padding: 6px; }
+    .hamburger span  { width: 24px; height: 2px; background: var(--text); display: block;
+                       border-radius: 2px; transition: transform .3s, opacity .3s; }
+    .mob-menu        { display: none; position: fixed; top: 72px; left: 0; right: 0; z-index: 99;
+                       background: rgba(8,13,24,.97); backdrop-filter: blur(22px);
+                       -webkit-backdrop-filter: blur(22px);
+                       padding: 28px clamp(20px,5vw,48px); flex-direction: column; gap: 20px;
+                       border-bottom: 1px solid var(--border); }
+    .mob-menu.open   { display: flex; }
+    .mob-menu .nav-link { font-size: 18px; font-weight: 600; }
+
+    /* ─── HERO ─────────────────────────────────── */
+    .hero {
+      min-height: 100vh; padding: clamp(100px,14vh,140px) clamp(20px,5vw,48px) 80px;
+      display: flex; align-items: center;
+      position: relative; overflow: hidden;
+    }
+    .hero::before {
+      content: ''; position: absolute; inset: 0; pointer-events: none;
+      background-image:
+        linear-gradient(rgba(255,87,51,.022) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,87,51,.022) 1px, transparent 1px);
+      background-size: 68px 68px;
+    }
+    .hero-orb-1 {
+      position: absolute; top: 12%; right: -6%; width: 720px; height: 720px;
+      border-radius: 50%; background: radial-gradient(circle,rgba(255,87,51,.13) 0%,transparent 70%);
+      filter: blur(45px); pointer-events: none;
+    }
+    .hero-orb-2 {
+      position: absolute; bottom: -12%; left: -6%; width: 520px; height: 520px;
+      border-radius: 50%; background: radial-gradient(circle,rgba(24,36,56,.85) 0%,transparent 70%);
+      filter: blur(55px); pointer-events: none;
+    }
+    .hero-content  { max-width: 1200px; width: 100%; margin: 0 auto; position: relative; z-index: 1; }
+    .hero-badge    { display: inline-flex; align-items: center; gap: 8px;
+                     background: rgba(255,87,51,.08); border: 1px solid rgba(255,87,51,.3);
+                     border-radius: 50px; padding: 7px 18px; margin-bottom: 30px;
+                     animation: fadeUp .7s .05s ease both; }
+    .hero-badge svg { color: var(--orange); fill: var(--orange); flex-shrink: 0; }
+    .hero-badge span { font-size: 13px; font-weight: 600; color: var(--orange); }
+    .hero-title    { font-family: var(--font-d); font-size: clamp(50px,9vw,96px); font-weight: 900;
+                     line-height: .96; letter-spacing: -1.5px; color: var(--text);
+                     margin-bottom: 26px; max-width: 980px; animation: fadeUp .7s .12s ease both; }
+    .hero-accent   { background: linear-gradient(135deg,var(--orange) 0%,#FF9270 100%);
+                     -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+                     background-clip: text; }
+    .hero-sub      { font-size: clamp(16px,2.2vw,20px); color: var(--text-muted); line-height: 1.72;
+                     max-width: 620px; margin-bottom: 48px; animation: fadeUp .7s .22s ease both; }
+    .hero-btns     { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 72px;
+                     animation: fadeUp .7s .32s ease both; }
+    .btn-primary   { display: inline-flex; align-items: center; gap: 10px;
+                     background: linear-gradient(135deg,var(--orange),var(--orange-dk));
+                     color: #fff; text-decoration: none; padding: 16px 36px; border-radius: 12px;
+                     font-size: 16px; font-weight: 700; box-shadow: var(--shadow-o);
+                     transition: transform .3s, box-shadow .3s; }
+    .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 18px 42px rgba(255,87,51,.5); }
+    .btn-secondary { display: inline-flex; align-items: center; gap: 10px;
+                     background: transparent; color: var(--text); text-decoration: none;
+                     padding: 16px 36px; border-radius: 12px; font-size: 16px; font-weight: 600;
+                     border: 1px solid var(--border); transition: border-color .3s, background .3s; }
+    .btn-secondary:hover { border-color: rgba(255,87,51,.45); background: rgba(255,87,51,.06); }
+    .btn-secondary svg { color: var(--orange); }
+    .hero-stats    { display: flex; gap: 52px; flex-wrap: wrap;
+                     padding-top: 40px; border-top: 1px solid var(--border);
+                     animation: fadeUp .7s .42s ease both; }
+    .stat-val      { font-family: var(--font-d); font-size: 35px; font-weight: 900;
+                     color: var(--orange); line-height: 1; margin-bottom: 4px; }
+    .stat-lbl      { font-size: 13px; color: var(--text-muted); font-weight: 500; }
+
+    /* ─── SERVICES ─────────────────────────────── */
+    .svc-section   { background: linear-gradient(180deg,var(--navy) 0%,var(--navy-mid) 100%); }
+    .svc-grid      { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; }
+    .svc-card      { background: linear-gradient(145deg,var(--navy-light),var(--slate));
+                     border: 1px solid var(--border); border-radius: var(--r); padding: 32px 28px;
+                     opacity: 0; transform: translateY(30px);
+                     transition: opacity .55s ease, transform .55s ease,
+                                 box-shadow .4s ease, border-color .3s ease, background .4s ease; }
+    .svc-card.vis  { opacity: 1; transform: translateY(0); }
+    .svc-card:hover { transform: translateY(-6px);
+                      box-shadow: 0 22px 44px rgba(255,87,51,.14);
+                      border-color: rgba(255,87,51,.38);
+                      background: linear-gradient(145deg,var(--slate),var(--slate-light)); }
+    .svc-icon      { width: 52px; height: 52px; border-radius: 12px;
+                     background: rgba(255,87,51,.1);
+                     display: flex; align-items: center; justify-content: center;
+                     margin-bottom: 20px; transition: background .3s; }
+    .svc-icon svg  { color: var(--orange); transition: color .3s; }
+    .svc-card:hover .svc-icon { background: linear-gradient(135deg,var(--orange),var(--orange-dk)); }
+    .svc-card:hover .svc-icon svg { color: #fff; }
+    .svc-name      { font-family: var(--font-d); font-size: 20px; font-weight: 700; color: var(--text);
+                     margin-bottom: 10px; }
+    .svc-desc      { font-size: 14px; color: var(--text-muted); line-height: 1.65; }
+
+    /* ─── TESTIMONIALS ──────────────────────────── */
+    .rev-section   { background: var(--navy); position: relative; overflow: hidden; }
+    .rev-section::before {
+      content: ''; position: absolute; top: 50%; left: 50%;
+      transform: translate(-50%,-50%); width: 900px; height: 500px; border-radius: 50%;
+      background: radial-gradient(ellipse,rgba(255,87,51,.045) 0%,transparent 70%);
+      pointer-events: none;
+    }
+    .rev-grid      { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; }
+    .rev-card      { background: linear-gradient(145deg,var(--navy-light),var(--slate));
+                     border: 1px solid var(--border); border-radius: var(--r); padding: 32px;
+                     position: relative; overflow: hidden;
+                     opacity: 0; transform: translateY(24px);
+                     transition: opacity .6s ease, transform .6s ease; }
+    .rev-card.vis  { opacity: 1; transform: translateY(0); }
+    .rev-deco      { position: absolute; top: 10px; right: 18px; font-size: 96px;
+                     font-family: Georgia,serif; color: rgba(255,87,51,.09); line-height: 1;
+                     user-select: none; pointer-events: none; }
+    .rev-text      { font-size: 15px; color: var(--text); line-height: 1.72;
+                     font-style: italic; margin: 14px 0 20px; }
+    .rev-author    { display: flex; align-items: center; gap: 12px;
+                     padding-top: 18px; border-top: 1px solid var(--border); }
+    .rev-avatar    { width: 38px; height: 38px; border-radius: 50%; flex-shrink: 0;
+                     background: linear-gradient(135deg,var(--orange),var(--orange-dk));
+                     display: flex; align-items: center; justify-content: center;
+                     font-family: var(--font-d); font-weight: 700; color: #fff; font-size: 15px; }
+    .rev-name      { font-weight: 600; color: var(--text); font-size: 14px; }
+
+    /* ─── CONTACT ───────────────────────────────── */
+    .contact-section { padding: 108px clamp(20px,5vw,48px) 0; background: var(--navy-mid); }
+    .contact-grid  { display: grid; grid-template-columns: 1fr 1fr; gap: 44px; align-items: start; }
+    .info-card     { display: flex; gap: 18px; padding: 22px 24px;
+                     background: linear-gradient(145deg,var(--navy-light),var(--slate));
+                     border: 1px solid var(--border); border-radius: var(--r); margin-bottom: 16px; }
+    .info-icon     { width: 46px; height: 46px; min-width: 46px; border-radius: 10px;
+                     background: rgba(255,87,51,.1);
+                     display: flex; align-items: center; justify-content: center; }
+    .info-icon svg { color: var(--orange); }
+    .info-title    { font-weight: 600; color: var(--text); font-size: 15px; margin-bottom: 5px; }
+    .info-line     { font-size: 14px; color: var(--text-muted); line-height: 1.55; }
+    .info-line.hot { color: var(--orange); font-weight: 600; text-decoration: none; }
+    .info-line.hot:hover { text-decoration: underline; }
+    .btn-full      { display: flex; align-items: center; justify-content: center; gap: 10px;
+                     background: linear-gradient(135deg,var(--orange),var(--orange-dk));
+                     color: #fff; text-decoration: none; width: 100%;
+                     padding: 16px 24px; border-radius: 12px; font-size: 16px; font-weight: 700;
+                     margin-top: 8px; box-shadow: var(--shadow-o);
+                     transition: transform .3s, box-shadow .3s; }
+    .btn-full:hover { transform: translateY(-2px); box-shadow: 0 16px 40px rgba(255,87,51,.5); }
+    .map-box       { border-radius: var(--r); overflow: hidden; border: 1px solid var(--border);
+                     height: 410px; background: linear-gradient(145deg,var(--navy-light),var(--slate));
+                     position: relative; display: flex; align-items: center; justify-content: center; }
+    .map-bg        { position: absolute; inset: 0;
+                     background-image:
+                       linear-gradient(var(--slate-light) 1px, transparent 1px),
+                       linear-gradient(90deg, var(--slate-light) 1px, transparent 1px);
+                     background-size: 44px 44px; opacity: .3; }
+    .map-content   { position: relative; z-index: 1; text-align: center; padding: 0 16px; }
+    .map-pin       { width: 62px; height: 62px; border-radius: 50% 50% 50% 0; transform: rotate(-45deg);
+                     background: linear-gradient(135deg,var(--orange),var(--orange-dk));
+                     margin: 0 auto 18px; box-shadow: 0 10px 32px rgba(255,87,51,.5);
+                     display: flex; align-items: center; justify-content: center; }
+    .map-pin svg   { transform: rotate(45deg); color: #fff; }
+    .map-name      { font-family: var(--font-d); font-weight: 700; color: var(--text);
+                     font-size: 18px; margin-bottom: 6px; }
+    .map-addr      { font-size: 13px; color: var(--text-muted); margin-bottom: 18px; }
+    .btn-gmap      { display: inline-flex; align-items: center; gap: 7px;
+                     background: rgba(255,87,51,.08); border: 1px solid rgba(255,87,51,.3);
+                     color: var(--orange); text-decoration: none; padding: 9px 20px;
+                     border-radius: 9px; font-size: 13px; font-weight: 600;
+                     transition: background .2s, border-color .2s; }
+    .btn-gmap:hover { background: rgba(255,87,51,.16); border-color: rgba(255,87,51,.5); }
+
+    /* ─── FOOTER BAR ────────────────────────────── */
+    .footer-bar    { max-width: 1200px; margin: 64px auto 0;
+                     padding: 26px clamp(20px,5vw,48px);
+                     border-top: 1px solid var(--border);
+                     display: flex; justify-content: space-between; align-items: center;
+                     flex-wrap: wrap; gap: 12px; }
+    .footer-copy   { font-size: 13px; color: var(--text-muted); }
+    .footer-seo    { font-size: 12px; color: rgba(138,155,181,.4); }
+
+    /* ─── KEYFRAMES ─────────────────────────────── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(22px); }
+      to   { opacity: 1; transform: translateY(0);    }
+    }
+
+    /* ─── STAGGER DELAYS ─────────────────────────── */
+    .svc-card:nth-child(1)  { transition-delay:   0ms; }
+    .svc-card:nth-child(2)  { transition-delay:  80ms; }
+    .svc-card:nth-child(3)  { transition-delay: 160ms; }
+    .svc-card:nth-child(4)  { transition-delay: 240ms; }
+    .svc-card:nth-child(5)  { transition-delay: 320ms; }
+    .svc-card:nth-child(6)  { transition-delay: 400ms; }
+    .rev-card:nth-child(1)  { transition-delay:   0ms; }
+    .rev-card:nth-child(2)  { transition-delay: 130ms; }
+    .rev-card:nth-child(3)  { transition-delay: 260ms; }
+
+    /* ─── RESPONSIVE ─────────────────────────────── */
+    @media (max-width: 1040px) {
+      .svc-grid       { grid-template-columns: repeat(2,1fr); }
+      .rev-grid       { grid-template-columns: repeat(2,1fr); }
+      .contact-grid   { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 860px) {
+      .nav-links      { display: none; }
+      .hamburger      { display: flex; }
+    }
+    @media (max-width: 600px) {
+      .svc-grid       { grid-template-columns: 1fr; }
+      .rev-grid       { grid-template-columns: 1fr; }
+      .hero-btns      { flex-direction: column; align-items: flex-start; }
+      .hero-stats     { gap: 28px; }
+      .stat-val       { font-size: 28px; }
+      .btn-primary, .btn-secondary { width: 100%; justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════════
+       NAVIGATION
+  ═══════════════════════════════════════════ -->
+  <nav class="nav" id="nav">
+    <a class="nav-logo" href="#">
+      <div class="nav-logo-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+        </svg>
+      </div>
+      <span class="nav-logo-text">Auto-Service <span>ARRIVAL</span></span>
+    </a>
+    <div class="nav-links">
+      <a class="nav-link" href="#usługi">Usługi</a>
+      <a class="nav-link" href="#opinie">Opinie</a>
+      <a class="nav-link" href="#kontakt">Kontakt</a>
+      <a class="btn-call" href="tel:+48739409361">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13.1a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.62 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+        </svg>
+        Zadzwoń teraz
+      </a>
+    </div>
+    <button class="hamburger" id="hamburger" aria-label="Otwórz menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- Mobile menu -->
+  <div class="mob-menu" id="mob-menu">
+    <a class="nav-link" href="#usługi"  onclick="closeMob()">Usługi</a>
+    <a class="nav-link" href="#opinie"  onclick="closeMob()">Opinie</a>
+    <a class="nav-link" href="#kontakt" onclick="closeMob()">Kontakt</a>
+    <a class="btn-call" href="tel:+48739409361" style="width:fit-content">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13.1a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.62 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+      </svg>
+      +48 739 409 361
+    </a>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+       HERO
+  ═══════════════════════════════════════════ -->
+  <section class="hero" id="hero">
+    <div class="hero-orb-1"></div>
+    <div class="hero-orb-2"></div>
+    <div class="hero-content">
+
+      <!-- Trust badge -->
+      <div class="hero-badge">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="none">
+          <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+        </svg>
+        <span>4.9/5 na Google – Ponad 140 zadowolonych kierowców</span>
+      </div>
+
+      <!-- Headline -->
+      <h1 class="hero-title">
+        Profesjonalny Serwis<br>
+        <span class="hero-accent">Samochodowy</span><br>
+        we Wrocławiu.
+      </h1>
+
+      <!-- Subtext -->
+      <p class="hero-sub">
+        Szybka diagnostyka, uczciwe ceny i najwyższa jakość usług. Michał i zespół ARRIVAL&nbsp;CAR zadbają o Twój samochód.
+      </p>
+
+      <!-- CTA Buttons -->
+      <div class="hero-btns">
+        <a class="btn-primary" href="tel:+48739409361">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13.1a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.62 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+          </svg>
+          Umów wizytę
+        </a>
+        <a class="btn-secondary" href="https://maps.app.goo.gl/t2R3HXpcLS8VQotL9" target="_blank" rel="noopener noreferrer">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+            <circle cx="12" cy="10" r="3"/>
+          </svg>
+          Jak dojechać
+        </a>
+      </div>
+
+      <!-- Stats row -->
+      <div class="hero-stats">
+        <div>
+          <div class="stat-val">4.9★</div>
+          <div class="stat-lbl">Ocena Google</div>
+        </div>
+        <div>
+          <div class="stat-val">140+</div>
+          <div class="stat-lbl">Zadowolonych klientów</div>
+        </div>
+        <div>
+          <div class="stat-val">10+</div>
+          <div class="stat-lbl">Lat doświadczenia</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       SERVICES
+  ═══════════════════════════════════════════ -->
+  <section class="section svc-section" id="usługi">
+    <div class="container">
+      <div class="sec-header">
+        <span class="sec-label">Czym się zajmujemy</span>
+        <h2 class="sec-title">Nasze Usługi</h2>
+      </div>
+
+      <div class="svc-grid" id="svc-grid">
+
+        <!-- Card 1: Diagnostyka -->
+        <div class="svc-card">
+          <div class="svc-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+            </svg>
+          </div>
+          <h3 class="svc-name">Diagnostyka Komputerowa</h3>
+          <p class="svc-desc">Profesjonalne skanowanie kodów błędów i pełna diagnostyka elektroniki pojazdu. Szybka identyfikacja usterek.</p>
+        </div>
+
+        <!-- Card 2: Klimatyzacja -->
+        <div class="svc-card">
+          <div class="svc-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9.59 4.59A2 2 0 1 1 11 8H2m10.59 11.41A2 2 0 1 0 14 16H2m15.73-8.27A2.5 2.5 0 1 1 19.5 12H2"/>
+            </svg>
+          </div>
+          <h3 class="svc-name">Serwis Klimatyzacji</h3>
+          <p class="svc-desc">Odgrzybianie, czyszczenie ozonowe i napełnianie układu klimatyzacji czynnikiem chłodniczym.</p>
+        </div>
+
+        <!-- Card 3: Zawieszenie -->
+        <div class="svc-card">
+          <div class="svc-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="3"/>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+            </svg>
+          </div>
+          <h3 class="svc-name">Naprawa Zawieszenia</h3>
+          <p class="svc-desc">Wymiana amortyzatorów, wahaczy, sworzni i pozostałych elementów układu zawieszenia i układu kierowniczego.</p>
+        </div>
+
+        <!-- Card 4: Rozrząd -->
+        <div class="svc-card">
+          <div class="svc-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+            </svg>
+          </div>
+          <h3 class="svc-name">Wymiana Rozrządu i Silniki</h3>
+          <p class="svc-desc">Kompleksowa wymiana paska lub łańcucha rozrządu. Diagnostyka, naprawa i regeneracja silników.</p>
+        </div>
+
+        <!-- Card 5: Olej -->
+        <div class="svc-card">
+          <div class="svc-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M7 16.3c2.2 0 4-1.83 4-4.05 0-1.16-.57-2.26-1.71-3.19S7.29 6.75 7 5.3c-.29 1.45-1.14 2.84-2.29 3.76S3 11.1 3 12.25c0 2.22 1.8 4.05 4 4.05z"/>
+              <path d="M12.56 6.6A10.97 10.97 0 0 0 14 3.02c.5 3.01 2.8 5.44 5 6.81 2.21 1.39 3 3.26 3 5.17C22 19.31 17.89 23 13 23s-9-3.69-9-7c0-1.08 1-2.5 3-4.5"/>
+            </svg>
+          </div>
+          <h3 class="svc-name">Wymiana Oleju i Filtrów</h3>
+          <p class="svc-desc">Szybka wymiana oleju silnikowego, filtrów oleju, powietrza, kabinowego i paliwa. Przeglądy eksploatacyjne.</p>
+        </div>
+
+        <!-- Card 6: Turbosprężarka -->
+        <div class="svc-card">
+          <div class="svc-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="m12 14 4-4"/>
+              <path d="M3.34 19a10 10 0 1 1 17.32 0"/>
+            </svg>
+          </div>
+          <h3 class="svc-name">Regeneracja Turbosprężarek</h3>
+          <p class="svc-desc">Naprawa i regeneracja turbosprężarek wszystkich marek i modeli pojazdów. Profesjonalne wyważanie.</p>
+        </div>
+
+      </div><!-- /svc-grid -->
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       TESTIMONIALS
+  ═══════════════════════════════════════════ -->
+  <section class="section rev-section" id="opinie">
+    <div class="container">
+      <div class="sec-header">
+        <span class="sec-label">Co mówią klienci</span>
+        <h2 class="sec-title">Opinie Klientów</h2>
+        <!-- 5 stars -->
+        <div class="star-row" style="justify-content:center; margin-top:18px; gap:5px;">
+          <svg width="20" height="20" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg width="20" height="20" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg width="20" height="20" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg width="20" height="20" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg width="20" height="20" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        </div>
+        <p style="color:var(--text-muted); font-size:14px; margin-top:8px;">4.9 / 5 na podstawie 140+ opinii Google</p>
+      </div>
+
+      <div class="rev-grid">
+
+        <!-- Review 1 -->
+        <div class="rev-card">
+          <span class="rev-deco">"</span>
+          <div class="star-row">
+            <svg width="14" height="14" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg width="14" height="14" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg width="14" height="14" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg width="14" height="14" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg width="14" height="14" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          </div>
+          <p class="rev-text">"Świetna komunikacja z Michałem. Wszystkie koszty jasno przedstawione przed naprawą. Bardzo szybko."</p>
+          <div class="rev-author">
+            <div class="rev-avatar">K</div>
+            <span class="rev-name">Karolina M.</span>
+          </div>
+        </div>
+
+        <!-- Review 2 -->
+        <div class="rev-card">
+          <span class="rev-deco">"</span>
+          <div class="star-row">
+            <svg width="14" height="14" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg width="14" height="14" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg width="14" height="14" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg width="14" height="14" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg width="14" height="14" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          </div>
+          <p class="rev-text">"Szybko, sprawnie, uczciwie i w dobrej cenie. ZAWSZE trafna diagnoza."</p>
+          <div class="rev-author">
+            <div class="rev-avatar">K</div>
+            <span class="rev-name">Karol S.</span>
+          </div>
+        </div>
+
+        <!-- Review 3 -->
+        <div class="rev-card">
+          <span class="rev-deco">"</span>
+          <div class="star-row">
+            <svg width="14" height="14" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg width="14" height="14" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg width="14" height="14" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg width="14" height="14" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg width="14" height="14" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          </div>
+          <p class="rev-text">"Najlepszy mechanik, jakiego spotkałem. Nie szukajcie dalej."</p>
+          <div class="rev-author">
+            <div class="rev-avatar">T</div>
+            <span class="rev-name">Tomasz S.</span>
+          </div>
+        </div>
+
+      </div><!-- /rev-grid -->
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       CONTACT
+  ═══════════════════════════════════════════ -->
+  <section class="contact-section" id="kontakt">
+    <div class="container">
+      <div class="sec-header">
+        <span class="sec-label">Gdzie nas znaleźć</span>
+        <h2 class="sec-title">Odwiedź nasz warsztat</h2>
+      </div>
+
+      <div class="contact-grid">
+
+        <!-- Left: Contact info -->
+        <div>
+          <!-- Address -->
+          <div class="info-card">
+            <div class="info-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                <circle cx="12" cy="10" r="3"/>
+              </svg>
+            </div>
+            <div>
+              <div class="info-title">Adres warsztatu</div>
+              <div class="info-line">ul. Władysława Skoczylasa 16</div>
+              <div class="info-line">54-071 Wrocław (Leśnica)</div>
+            </div>
+          </div>
+          <!-- Phone -->
+          <div class="info-card">
+            <div class="info-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13.1a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.62 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+              </svg>
+            </div>
+            <div>
+              <div class="info-title">Telefon</div>
+              <a class="info-line hot" href="tel:+48739409361">+48 739 409 361</a>
+            </div>
+          </div>
+          <!-- Hours -->
+          <div class="info-card">
+            <div class="info-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"/>
+                <polyline points="12 6 12 12 16 14"/>
+              </svg>
+            </div>
+            <div>
+              <div class="info-title">Godziny otwarcia</div>
+              <div class="info-line">Pn–Pt: 08:00 – 18:00</div>
+              <div class="info-line">Sb–Nd: Zamknięte</div>
+            </div>
+          </div>
+
+          <!-- CTA button -->
+          <a class="btn-full" href="tel:+48739409361">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13.1a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.62 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+            </svg>
+            Zadzwoń: +48 739 409 361
+          </a>
+        </div>
+
+        <!-- Right: Real Google Maps embed -->
+        <div>
+          <div class="map-box" style="padding:0; overflow:hidden;">
+            <iframe
+              title="Lokalizacja Auto-Service ARRIVAL CAR"
+              width="100%"
+              height="100%"
+              style="border:0; display:block; min-height:410px;"
+              loading="lazy"
+              allowfullscreen
+              referrerpolicy="no-referrer-when-downgrade"
+              src="https://www.google.com/maps?q=Auto-Service+ARRIVAL+CAR+Władysława+Skoczylasa+16+Wrocław&output=embed">
+            </iframe>
+          </div>
+          <a class="btn-gmap" href="https://maps.app.goo.gl/t2R3HXpcLS8VQotL9" target="_blank" rel="noopener noreferrer"
+             style="display:inline-flex; margin-top:14px;">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+              <circle cx="12" cy="10" r="3"/>
+            </svg>
+            Otwórz w Google Maps
+          </a>
+        </div>
+
+      </div><!-- /contact-grid -->
+
+      <!-- Footer bar -->
+      <div class="footer-bar">
+        <span class="footer-copy">© 2025 Auto-Service ARRIVAL CAR · Mechanik Wrocław Leśnica</span>
+        <span class="footer-seo">mechanik Wrocław · mechanik Leśnica · serwis samochodowy Wrocław · mechanik blisko mnie</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       JAVASCRIPT
+  ═══════════════════════════════════════════ -->
+  <script>
+    /* ── NAV scroll effect ── */
+    const nav = document.getElementById('nav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 56);
+    }, { passive: true });
+
+    /* ── Hamburger toggle ── */
+    const hamburger = document.getElementById('hamburger');
+    const mobMenu   = document.getElementById('mob-menu');
+    hamburger.addEventListener('click', () => {
+      mobMenu.classList.toggle('open');
+    });
+    function closeMob() { mobMenu.classList.remove('open'); }
+    // Close mobile menu on outside click
+    document.addEventListener('click', (e) => {
+      if (!nav.contains(e.target) && !mobMenu.contains(e.target)) {
+        closeMob();
+      }
+    });
+
+    /* ── Scroll-triggered fade-in animations (Intersection Observer) ── */
+    const animTargets = [
+      { selector: '.svc-card',  class: 'vis', threshold: 0.12 },
+      { selector: '.rev-card',  class: 'vis', threshold: 0.12 },
+    ];
+
+    animTargets.forEach(({ selector, class: cls, threshold }) => {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add(cls);
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold });
+
+      document.querySelectorAll(selector).forEach(el => observer.observe(el));
+    });
+
+    /* ── Smooth scroll for anchor links ── */
+    document.querySelectorAll('a[href^="#"]').forEach(link => {
+      link.addEventListener('click', (e) => {
+        const id = link.getAttribute('href').slice(1);
+        if (!id) return;
+        const target = document.getElementById(id) ||
+                       document.getElementById(decodeURIComponent(id));
+        if (target) {
+          e.preventDefault();
+          closeMob();
+          const offset = 80; // nav height offset
+          const top = target.getBoundingClientRect().top + window.scrollY - offset;
+          window.scrollTo({ top, behavior: 'smooth' });
+        }
+      });
+    });
+  </script>
+</body>
+</html>
